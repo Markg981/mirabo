@@ -83,6 +83,7 @@
     "petitparser": "xml",
     "platform": "flutter_secure_storage",
     "plugin_platform_interface": "plugin",
+    "posix": "archive",
     "process": "integration_test",
     "pub_semver": "toolchain native",
     "qr": "pdf",
