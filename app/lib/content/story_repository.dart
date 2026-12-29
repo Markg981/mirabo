@@ -152,7 +152,7 @@ class StoryRepository {
   }
 
   /// Un file del pacchetto nella lingua chiesta: la base italiana con sopra
-  /// i testi di i18n/<lingua>/ (se ci sono).
+  /// i testi di `i18n/<lingua>/` (se ci sono).
   Map<String, dynamic>? _localized(VerifiedPackage pkg, String path, String lang) {
     final base = pkg.json(path);
     if (base == null || lang == 'it') return base;

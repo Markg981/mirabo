@@ -27,6 +27,8 @@
     "async": "flutter",
     "audio_session": "just_audio",
     "barcode": "pdf",
+    "cupertino_ui": "printing",
+    "material_ui": "printing",
     "bidi": "pdf",
     "boolean_selector": "flutter_test",
     "characters": "flutter",
