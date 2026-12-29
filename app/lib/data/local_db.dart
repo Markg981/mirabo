@@ -61,7 +61,7 @@ class LocalDb {
   /// Prefisso in `settings` delle idee scartate dal genitore (poi `.idBambino`).
   static const dismissedIdeasKey = 'dismissed_ideas';
   static const _storage = FlutterSecureStorage(
-    aOptions: AndroidOptions(encryptedSharedPreferences: true),
+    aOptions: AndroidOptions(resetOnError: false),
     // Solo questo dispositivo: la chiave non finisce nei backup iCloud.
     iOptions: IOSOptions(accessibility: KeychainAccessibility.first_unlock_this_device),
   );

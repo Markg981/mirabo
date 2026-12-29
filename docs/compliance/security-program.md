@@ -13,7 +13,7 @@ Dati personali di bambini e genitori elencati nella DPIA (T1–T6). I dati risie
 
 ## 3. Protezione dello storage (a riposo)
 
-- DB `mirabo.db` con SQLCipher (`sqflite_sqlcipher`), chiave casuale generata sul dispositivo e custodita in `flutter_secure_storage` (Android: EncryptedSharedPreferences; iOS: Keychain `first_unlock_this_device`, esclusa dai backup iCloud).
+- DB `mirabo.db` con SQLCipher (`sqflite_sqlcipher`), chiave casuale generata sul dispositivo e custodita in `flutter_secure_storage` (Android: AES-GCM con chiave nel Keystore; iOS: Keychain `first_unlock_this_device`, esclusa dai backup iCloud).
 - Cache audio del nome (`names/`) nella cartella privata dell'app; cancellata con *Elimina tutti i dati* (`nameVoice.forget()`).
 - Backup: AES-256-GCM lato client, chiave da PBKDF2-HMAC-SHA256 (200.000 iter., sale casuale). La chiave derivata sta nel secure storage.
 - Azioni aperte: verificare `android:allowBackup` e le regole di auto-backup (il manifest non lo dichiara, quindi vale il default di sistema); politica minima della password; valutare un KDF più forte.

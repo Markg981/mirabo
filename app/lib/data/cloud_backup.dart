@@ -29,7 +29,7 @@ class CloudBackup extends ChangeNotifier {
   static const _lastName = 'mirabo_backup_last';
   static const _rowsName = 'mirabo_backup_rows';
   static const _storage = FlutterSecureStorage(
-    aOptions: AndroidOptions(encryptedSharedPreferences: true),
+    aOptions: AndroidOptions(resetOnError: false),
     iOptions: IOSOptions(accessibility: KeychainAccessibility.first_unlock_this_device),
   );
 
