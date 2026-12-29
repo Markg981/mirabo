@@ -11,7 +11,7 @@ void main() {
   Uint8List zipWithManifest(String manifest) {
     final bytes = utf8.encode(manifest);
     final archive = Archive()..addFile(ArchiveFile('manifest.json', bytes.length, bytes));
-    return Uint8List.fromList(ZipEncoder().encode(archive)!);
+    return Uint8List.fromList(ZipEncoder().encode(archive));
   }
 
   final verifier = PackageVerifier(publicKeyHex: '00' * 32);

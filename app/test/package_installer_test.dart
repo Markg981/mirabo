@@ -124,7 +124,7 @@ void main() {
     raw.forEach((k, v) => archive.addFile(ArchiveFile(k, v.length, v)));
     final m = utf8.encode(jsonEncode(manifest));
     archive.addFile(ArchiveFile('manifest.json', m.length, m));
-    return Uint8List.fromList(ZipEncoder().encode(archive)!);
+    return Uint8List.fromList(ZipEncoder().encode(archive));
   }
 
   Future<Map<String, dynamic>> signedRetired(int sequence, List<Map<String, dynamic>> retired, {SimpleKeyPair? signer}) async {
@@ -204,7 +204,7 @@ void main() {
             : ArchiveFile(f.name, f.size, f.content));
       }
       await expectLater(
-        installer().install(_MemorySource(Uint8List.fromList(ZipEncoder().encode(out)!))),
+        installer().install(_MemorySource(Uint8List.fromList(ZipEncoder().encode(out)))),
         throwsA(isA<InstallException>().having((e) => e.failure, 'failure', InstallFailure.notVerified)),
       );
     });
