@@ -1,0 +1,29 @@
+# Aggiornamenti mensili e raggruppati. Gli aggiornamenti di sicurezza non aspettano il mese.
+# Gradle, AGP e Kotlin sono esclusi: si aggiornano a mano (docs/release-engineering.md).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: pub
+    directory: /app
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      minor-patch:
+        update-types: [minor, patch]
+
+  # Versioni esatte, anche delle indirette: si muovono insieme in una sola PR.
+  - package-ecosystem: pip
+    directory: /studio
+    schedule:
+      interval: monthly
+    groups:
+      studio:
+        patterns: ["*"]
