@@ -11,7 +11,7 @@ void main() {
   Uint8List zip(Map<String, int> sizes) {
     final archive = Archive();
     sizes.forEach((name, n) => archive.addFile(ArchiveFile(name, n, Uint8List(n))));
-    return Uint8List.fromList(ZipEncoder().encode(archive)!);
+    return Uint8List.fromList(ZipEncoder().encode(archive));
   }
 
   Future<void> rifiutato(Uint8List bytes, String frammento) async {

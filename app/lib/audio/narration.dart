@@ -7,8 +7,8 @@ import 'package:path_provider/path_provider.dart';
 /// La narrazione registrata di una schermata con il nome del bambino inserito
 /// in ogni punto di [nameSlots] (millisecondi): pezzo, nome, pezzo, nome, resto.
 /// Senza punti, o senza il file del nome, è la registrazione intera.
-AudioSource narrationWithName(Uri narration, Uri? name, List<int> nameSlots) {
-  if (nameSlots.isEmpty || name == null) return AudioSource.uri(narration);
+List<AudioSource> narrationWithName(Uri narration, Uri? name, List<int> nameSlots) {
+  if (nameSlots.isEmpty || name == null) return [AudioSource.uri(narration)];
   final parts = <AudioSource>[];
   var from = 0;
   for (final ms in [...nameSlots]..sort()) {
@@ -17,7 +17,7 @@ AudioSource narrationWithName(Uri narration, Uri? name, List<int> nameSlots) {
     from = ms;
   }
   parts.add(_clip(narration, from, null));
-  return ConcatenatingAudioSource(children: parts, useLazyPreparation: false);
+  return parts;
 }
 
 /// I pezzi in cui [narrationWithName] divide la registrazione, nello stesso

@@ -137,22 +137,22 @@ void main() {
     final name = Uri.file('/a/name.wav');
 
     test('senza punti è la registrazione intera', () {
-      expect(narrationWithName(narration, name, const []), isA<UriAudioSource>());
-      expect(narrationWithName(narration, null, const [1200]), isA<UriAudioSource>());
+      expect(narrationWithName(narration, name, const []), [isA<UriAudioSource>()]);
+      expect(narrationWithName(narration, null, const [1200]), [isA<UriAudioSource>()]);
     });
 
     test('alterna pezzi e nome nei punti indicati', () {
-      final src = narrationWithName(narration, name, const [3000, 1200]) as ConcatenatingAudioSource;
-      final shape = src.children.map((c) => c is ClippingAudioSource
+      final src = narrationWithName(narration, name, const [3000, 1200]);
+      final shape = src.map((c) => c is ClippingAudioSource
           ? 'clip ${c.start?.inMilliseconds}-${c.end?.inMilliseconds}'
           : 'nome').toList();
       expect(shape, ['clip 0-1200', 'nome', 'clip 1200-3000', 'nome', 'clip 3000-null']);
     });
 
     test('un nome all\'inizio non lascia un pezzo vuoto', () {
-      final src = narrationWithName(narration, name, const [0]) as ConcatenatingAudioSource;
-      expect(src.children.first, isNot(isA<ClippingAudioSource>()));
-      expect(src.children, hasLength(2));
+      final src = narrationWithName(narration, name, const [0]);
+      expect(src.first, isNot(isA<ClippingAudioSource>()));
+      expect(src, hasLength(2));
     });
   });
 }

@@ -44,7 +44,7 @@ class StoryReader extends StatefulWidget {
 
 class _StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
   final _tts = FlutterTts();
-  final _player = AudioPlayer();
+  final _player = AudioPlayer(useLazyPreparation: false);
   int _index = 0;
   bool _navigated = false;
   String? _dialogueAnswer;
@@ -224,7 +224,7 @@ class _StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
       // Il bambino è già andato avanti: questa schermata non si legge più.
       if (!mounted || index != _index) return true;
       _offsets = narrationOffsets(audio.nameSlots);
-      await _player.setAudioSource(narrationWithName(narration.uri, name?.uri, audio.nameSlots));
+      await _player.setAudioSources(narrationWithName(narration.uri, name?.uri, audio.nameSlots));
       await _player.play();
       _highlight(-1);
       // La registrazione non conosce la modalità: la domanda "da solo" la dice il TTS.
