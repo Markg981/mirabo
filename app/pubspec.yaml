@@ -33,7 +33,7 @@ dependencies:
   flutter_markdown: ^0.7.3
   # Stampabili per il genitore: PDF generati sul tablet, stampa o condivisione
   pdf: ^3.14.0
-  printing: ^5.14.3
+  printing: ^6.0.0
   local_auth: ^3.0.4
 
 dev_dependencies:
