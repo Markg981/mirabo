@@ -28,7 +28,7 @@ Route<T> adultRoute<T>(WidgetBuilder builder) =>
     MaterialPageRoute<T>(builder: (context) => AdultLocale(child: Builder(builder: builder)));
 
 /// Lingue dell'app. L'italiano è la lingua originale dei contenuti; le altre
-/// arrivano dai file in i18n/<lingua>/ dei pacchetti.
+/// arrivano dai file in `i18n/<lingua>/` dei pacchetti.
 enum AppLanguage {
   it('Italiano', 'it-IT'),
   en('English', 'en-GB'),
