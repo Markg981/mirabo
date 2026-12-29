@@ -15,7 +15,7 @@ abstract class PinStore {
 
 class SecurePinStore implements PinStore {
   const SecurePinStore([this._s = const FlutterSecureStorage(
-    aOptions: AndroidOptions(encryptedSharedPreferences: true),
+    aOptions: AndroidOptions(resetOnError: false),
     // Come LocalDb: solo questo dispositivo, niente migrazione via backup.
     iOptions: IOSOptions(accessibility: KeychainAccessibility.first_unlock_this_device),
   )]);
