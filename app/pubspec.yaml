@@ -23,7 +23,7 @@ dependencies:
   path: ^1.9.0
   flutter_secure_storage: ^9.2.2
   # Pacchetti contenuti: zip e verifica firma Ed25519
-  archive: ^3.6.1
+  archive: ^4.8.3
   cryptography: ^2.7.0
   crypto: ^3.0.3
   # Audio e voce
@@ -32,8 +32,8 @@ dependencies:
   # Markdown per le schede genitore
   flutter_markdown: ^0.7.3
   # Stampabili per il genitore: PDF generati sul tablet, stampa o condivisione
-  pdf: ^3.12.0
-  printing: ^5.14.3
+  pdf: ^3.14.0
+  printing: ^6.0.0
   local_auth: ^3.0.4
 
 dev_dependencies:
