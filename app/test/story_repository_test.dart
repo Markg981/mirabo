@@ -37,9 +37,9 @@ void main() {
     };
     final sig = await Ed25519().sign(utf8.encode(PackageVerifier.canonicalJson(manifest)), keyPair: key);
     final archive = Archive()
-      ..addFile(ArchiveFile('manifest.json', 1, u(jsonEncode({...manifest, 'signature': _hex(sig.bytes)}))));
+      ..addFile(ArchiveFile.bytes('manifest.json', u(jsonEncode({...manifest, 'signature': _hex(sig.bytes)}))));
     files.forEach((n, b) => archive.addFile(ArchiveFile(n, b.length, b)));
-    return Uint8List.fromList(ZipEncoder().encode(archive)!);
+    return Uint8List.fromList(ZipEncoder().encode(archive));
   }
 
   Map<String, Uint8List> story(String id, Map<String, String> bands, {Map<String, String> variants = const {}}) => {

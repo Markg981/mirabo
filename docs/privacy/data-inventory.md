@@ -59,7 +59,7 @@ Il controllo `check_inventory.py` fallisce se compare un permesso Android in `sr
 
 ## 4. Dipendenze (da `app/pubspec.yaml`)
 
-Elenco approvato machine-readable: `docs/privacy/approved-dependencies.json` (comprese le 80 transitive di `pubspec.lock`). Tutte le dipendenze dirette sono qui sotto.
+Elenco approvato machine-readable: `docs/privacy/approved-dependencies.json` (comprese le 89 transitive di `pubspec.lock`). Tutte le dipendenze dirette sono qui sotto.
 
 | Pacchetto | Uso nel codice | Flussi di rete |
 | --- | --- | --- |
